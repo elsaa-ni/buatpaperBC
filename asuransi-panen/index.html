@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#B5E04B" />
+<title>Panen Aman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div class="bg"></div>
+<header class="appbar">
+  <div class="brand"><span class="logo" id="logoMini"></span><b>Panen Aman</b></div>
+  <div class="bar-right">
+    <span class="net" id="netPill"><i></i><em>Belum terhubung</em></span>
+    <button class="icon" id="themeBtn" aria-label="Ganti tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+    <button class="avatar" id="connectBtn" data-aksi="avatar">Hubungkan</button>
+  </div>
+</header>
+
+<main>
+  <section class="view on" id="v-beranda"><div id="berandaBox"></div></section>
+
+  <section class="view" id="v-lindungi">
+    <div class="sec-head"><h2>Lindungi lahan</h2><p>Pilih perlindungan untuk musim tanam Anda.</p></div>
+    <div class="grid" id="produkList"></div>
+    <div class="card sim" id="simCard"><h3>Simulasi klaim</h3>
+      <div class="form-grid"><div><label for="simProduk">Produk</label><select id="simProduk"></select></div><div><label for="simMm" id="simLabel">Total hujan: 0 mm</label><input id="simMm" type="range" min="0" max="200" value="0" /></div></div>
+      <div class="sim-out" id="simHasil"></div></div>
+  </section>
+
+  <section class="view" id="v-polis">
+    <div class="sec-head"><h2>Polis saya</h2></div>
+    <div class="toolbar"><div class="chips" id="chipsSaya"></div><input id="qSaya" placeholder="Cari nama lahan…" /></div>
+    <div class="stack" id="polisSaya"></div>
+  </section>
+
+  <section class="view" id="v-aktivitas">
+    <div class="sec-head"><h2>Aktivitas</h2></div>
+    <div class="seg" id="seg"><button class="on" data-aksi="seg" data-v="saya">Transaksi saya</button><button data-aksi="seg" data-v="chain">Di blockchain</button></div>
+    <div class="card" id="segSaya"><div class="card-head"><h3>Transaksi sesi ini</h3><span class="muted" id="logCount">0 transaksi</span></div><ul class="feed" id="log"></ul></div>
+    <div class="card" id="segChain" hidden><div class="card-head"><h3>Riwayat kontrak</h3><button class="btn ghost sm" data-aksi="muat-feed">Muat ulang</button></div><ul class="feed" id="feed"></ul></div>
+  </section>
+
+  <section class="view" id="v-pencatat">
+    <div class="sec-head"><h2>Catat hujan</h2></div>
+    <div class="banner" id="bannerPencatat"></div>
+    <div class="toolbar"><div class="chips" id="chipsCat"></div><input id="qCat" placeholder="Cari nama lahan…" /></div>
+    <div class="stack" id="semuaPolis"></div>
+  </section>
+
+  <section class="view" id="v-admin">
+    <div class="sec-head"><h2>Kelola</h2></div>
+    <div class="banner" id="bannerAdmin"></div>
+    <div class="stats" id="statsAdmin"></div>
+    <div class="grid2">
+      <form class="card" id="formSetor"><h3>Setor dana jaminan</h3><label for="inSetor">Jumlah (ETH)</label><input id="inSetor" type="number" step="any" min="0" placeholder="0.02" /><button class="btn">Setor dana</button></form>
+      <form class="card" id="formTarik"><h3>Tarik dana bebas</h3><p class="muted" id="infoBebas"></p><label for="inTarik">Jumlah (ETH)</label><input id="inTarik" type="number" step="any" min="0" placeholder="0.01" /><div class="row"><button class="btn">Tarik</button><button type="button" class="btn ghost" data-aksi="maks">Maksimal</button></div></form>
+    </div>
+    <form class="card" id="formProduk"><div class="card-head"><h3>Produk baru</h3><button type="button" class="btn ghost sm" data-aksi="isi-contoh">Isi contoh</button></div>
+      <div class="form-grid">
+        <div><label for="pNama">Nama produk</label><input id="pNama" placeholder="Padi Musim Kemarau" /></div>
+        <div><label for="pAmbang">Ambang hujan (mm)</label><input id="pAmbang" type="number" min="1" step="1" placeholder="100" /></div>
+        <div><label for="pNilai">Perlindungan (ETH)</label><input id="pNilai" type="number" step="any" min="0" placeholder="0.01" /></div>
+        <div><label for="pPremi">Premi (ETH)</label><input id="pPremi" type="number" step="any" min="0" placeholder="0.001" /></div>
+        <div><label for="pDurasi">Periode</label><div class="row"><input id="pDurasi" type="number" min="1" step="1" placeholder="300" /><select id="pSatuan"><option value="1">detik</option><option value="60">menit</option><option value="3600">jam</option><option value="86400">hari</option></select></div></div>
+      </div><button class="btn">Buat produk</button></form>
+    <div class="grid2">
+      <div class="card" id="jedaBox"></div>
+      <form class="card" id="formPencatat"><h3>Akun pencatat</h3><p class="muted">Hanya dapat diganti saat tidak ada polis aktif.</p><label for="inPencatat">Alamat pencatat baru</label><input id="inPencatat" placeholder="0x…" /><button class="btn">Simpan</button></form>
+    </div>
+    <div class="card"><h3>Produk</h3><div id="produkAdmin" class="list"></div></div>
+  </section>
+</main>
+
+<nav class="dock" id="dock"></nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-aksi="tutup-sheet"></div>
+  <div class="sheet-box"><div class="sheet-h"><h3>Akun</h3><button class="icon" data-aksi="tutup-sheet" aria-label="Tutup">✕</button></div><div id="sheetBody"></div></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
